@@ -774,7 +774,7 @@
     .about-portrait-wrap {
       position: relative;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
       padding-bottom: 48px;
     }
@@ -1582,8 +1582,13 @@
     .hero-sub { color: var(--slate); }
 
     /* Two-up review grid, stacks on tablet and phone */
-    .testimonials-grid.two { grid-template-columns: repeat(2, 1fr); }
-    @media (max-width: 900px) { .testimonials-grid.two { grid-template-columns: 1fr; } }
+    .testimonials-grid.two, .services-grid.two { grid-template-columns: repeat(2, 1fr); }
+    /* readable text on the dark blue */
+    .commercial-wrap p, .booking-note { color: #B9CCE8; }
+    .footer-brand p, .footer-col h5, .footer-col ul li a, .footer-bottom, .footer-license { color: #9DB6D8; }
+    .commercial-wrap .section-label { color: #8DB4FF; }
+    @media (max-width: 600px) { .services-grid.two { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .about-visual { display: block; } .testimonials-grid.two { grid-template-columns: 1fr; } }
   </style>
   <!-- Klaviyo onsite tracking (Bourne Inspections account) -->
   <script async src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=U8HkHD"></script>
@@ -1619,9 +1624,9 @@
   <section class="hero" aria-label="Hero">
     <div class="hero-inner">
       <div class="hero-text">
-        <div class="hero-eyebrow">Palm Springs Commercial &amp; Home Inspector</div>
-        <h1>It's a Great Day<br><em>in Palm Springs.</em></h1>
-        <p class="hero-sub">Commercial due diligence and home inspections for the Coachella Valley. Thorough inspections. Fast reports. No surprises.</p>
+        <div class="hero-eyebrow">Serving the whole Coachella Valley</div>
+        <h1>Commercial, HOA<br>and home inspections<br><em>in Palm Springs.</em></h1>
+        <p class="hero-sub">Know what you own, or what you're about to buy. Thorough inspections, clear photos and fast reports.</p>
         <div class="hero-actions">
           <a href="#contact" class="btn-primary">Get a Quote</a>
           <a href="https://calendar.app.google/BgJctb2vZKWjApAU6" target="_blank" rel="noopener" class="btn-secondary">Book Your Inspection</a>
@@ -1652,26 +1657,12 @@
     </div>
   </section>
 
-  <!-- ===================== MEET CJ ===================== -->
-  <section class="cj-band" aria-label="Meet our senior inspector">
-    <div class="cj-band-inner">
-      <img src="cj-hero.jpg" width="880" height="1100" alt="CJ Bourne in protective gear at a crawlspace access, ready to inspect" loading="lazy" decoding="async">
-      <div>
-        <div class="section-label">Meet our senior inspector</div>
-        <h2>Done once. Done right.</h2>
-        <p>Senior inspector CJ Bourne leads every inspection, into the crawlspaces, attics, and onto the roofs so you do not have to guess what is behind the walls. Every inspection is thorough, documented with photos, and explained in plain language.</p>
-        <a href="https://calendar.app.google/BgJctb2vZKWjApAU6" target="_blank" rel="noopener" class="btn-primary">Book Your Inspection</a>
-      </div>
-    </div>
-  </section>
-
   <!-- ===================== TRUST BAR ===================== -->
   <div class="trust-bar">
     <div class="trust-inner">
       <div class="trust-item"><span class="trust-icon">✓</span> InterNACHI Certified</div>
       <div class="trust-item"><span class="trust-icon">✓</span> Fully Insured &amp; Bonded</div>
       <div class="trust-item"><span class="trust-icon">✓</span> Fast Reports</div>
-      <div class="trust-item"><span class="trust-icon">✓</span> InterNACHI Certified Standards</div>
       <div class="trust-item"><span class="trust-icon">✓</span> Residential &amp; Commercial</div>
     </div>
   </div>
@@ -1729,27 +1720,13 @@
   </section>
 
   <!-- ===================== SERVICES ===================== -->
-  <section id="services">
+  <section id="services" style="background: var(--cream);">
     <div class="container">
-      <div class="section-label">What We Inspect</div>
-      <h2>Inspection Services</h2>
-      <p class="section-lead">From first-time buyers to seasoned investors, we provide thorough inspections for every type of property transaction in the Coachella Valley.</p>
+      <div class="section-label">For Buyers &amp; Sellers</div>
+      <h2>Home Inspection Services</h2>
+      <p class="section-lead">Whether you are buying your first place or getting ready to list, pick the inspection that fits.</p>
 
-      <div class="services-grid">
-
-        <article class="service-card fade-up">
-          <div class="service-icon">🏢</div>
-          <h3>Commercial Property Inspection</h3>
-          <p>Detailed commercial inspections for retail, office, and mixed-use properties. Essential due diligence for buyers, lenders, and investors.</p>
-          <a href="#contact" class="service-link">Request a Quote <span>→</span></a>
-        </article>
-
-        <article class="service-card fade-up">
-          <div class="service-icon">📈</div>
-          <h3>Investor Retainer Program</h3>
-          <p>Ongoing inspection services for real estate investors managing portfolios. Priority scheduling, consistent reporting format, and volume pricing.</p>
-          <a href="#contact" class="service-link">Request a Quote <span>→</span></a>
-        </article>
+      <div class="services-grid two">
 
         <article class="service-card fade-up">
           <div class="service-icon">🏠</div>
@@ -1785,7 +1762,7 @@
 
   <!-- ===================== PROCESS ===================== -->
   <!-- ===================== PRICING ===================== -->
-  <section id="pricing">
+  <section id="pricing" style="background: var(--white);">
     <div class="container">
       <div class="section-label">Pricing</div>
       <h2>Commercial Quotes, Clear Home Rates</h2>
@@ -1829,7 +1806,7 @@
   </section>
 
   <!-- ===================== ABOUT ===================== -->
-  <section id="about">
+  <section id="about" style="background: var(--white);">
     <div class="container">
       <div class="about-grid">
         <div class="about-visual">
@@ -1838,26 +1815,17 @@
               <img src="CJB.jpg" alt="CJ Bourne, InterNACHI Certified Home Inspector at Bourne Inspections" class="about-portrait-img" loading="lazy" decoding="async" />
             </div>
             <p class="about-portrait-caption">CJ Bourne &nbsp;·&nbsp; InterNACHI Certified Inspector</p>
-            <div class="about-accent">
-              <span class="about-accent-num">500+</span>
-              <span class="about-accent-label">Properties Inspected</span>
-            </div>
           </div>
         </div>
         <div class="about-content fade-up">
-          <div class="section-label">About</div>
-          <h2>An Inspector Who Takes It Personally</h2>
-          <p>When you hire Bourne Inspections, every inspection is led by our senior inspector, not handed off to a rotating crew. Every inspection is approached with the same standard: thorough, honest, and explained in plain language.</p>
-          <p>We serve buyers, sellers, and investors across Palm Springs and the entire Coachella Valley. Our knowledge of desert construction, from mid-century modern to new construction, means we know what to look for in this specific climate and environment.</p>
-          <p>We also provide specialized services for real estate investors, including retainer programs with priority scheduling and consistent reporting formats that integrate with your acquisition process.</p>
+          <div class="section-label">Meet our senior inspector</div>
+          <h2>Done once. Done right.</h2>
+          <p>Senior inspector CJ Bourne leads every inspection, into the crawlspaces, through the attics and onto the roofs, so you don't have to guess what's behind the walls.</p>
+          <p>We know desert construction, from mid-century modern to brand new builds, and what this climate does to it. You get photos, plain language and someone who picks up when you have a question.</p>
           <div class="credentials-list">
             <div class="credential-item">
               <span class="credential-check">✓</span>
               <span>General Liability Insured</span>
-            </div>
-            <div class="credential-item">
-              <span class="credential-check">✓</span>
-              <span>InterNACHI Standards Compliant</span>
             </div>
             <div class="credential-item">
               <span class="credential-check">✓</span>
@@ -1871,10 +1839,6 @@
               <span class="credential-check">✓</span>
               <span>Desert Construction Experience</span>
             </div>
-            <div class="credential-item">
-              <span class="credential-check">✓</span>
-              <span>Commercial Property Certified</span>
-            </div>
           </div>
         </div>
       </div>
@@ -1882,21 +1846,13 @@
   </section>
 
   <!-- ===================== TESTIMONIALS ===================== -->
-  <section id="reviews">
+  <section id="reviews" style="background: var(--sand);">
     <div class="container">
       <div class="section-label">Client Reviews</div>
       <h2>What Our Clients Say</h2>
       <p class="section-lead">Trusted by buyers, sellers, and investors across the Coachella Valley.</p>
 
-      <div class="testimonials-grid two" style="margin-bottom:32px;">
-        <div class="testimonial-card fade-up">
-          <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <blockquote>&ldquo;My husband and I had our home inspected by Bourne Inspections Inc. They were super professional and&hellip;&rdquo;</blockquote>
-          <div class="testimonial-author">
-            <div class="author-avatar">D</div>
-            <div><div class="author-name">Dawn D.</div><div class="author-location">Google review</div></div>
-          </div>
-        </div>
+      <div style="margin-bottom:32px;">
         <div class="testimonial-card fade-up">
           <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
           <blockquote>&ldquo;Bourne Inspections performed a presale inspection on my home. I would highly recommend as the inspection was done very professionally, thoroughly and timely at a reasonable price. I would definitely use them again!&rdquo;</blockquote>
@@ -1928,7 +1884,7 @@
   </section>
 
   <!-- ===================== SERVICE AREA ===================== -->
-  <section id="service-area" style="background: var(--sand);">
+  <section id="service-area" style="background: var(--white);">
     <div class="container">
       <div class="section-label">Where We Work</div>
       <h2>Service Area: Coachella Valley &amp; High Desert</h2>
@@ -1956,7 +1912,7 @@
   </section>
 
   <!-- ===================== FAQ ===================== -->
-  <section id="faq">
+  <section id="faq" style="background: var(--cream);">
     <div class="container">
       <div class="section-label">FAQs</div>
       <h2>Common Questions</h2>
@@ -2035,8 +1991,8 @@
   <!-- ===================== CTA BAND ===================== -->
   <div class="cta-band">
     <div class="container">
-      <h2>Ready to Schedule Your Inspection?</h2>
-      <p>Available 7 days a week across the Coachella Valley. Short escrow windows accommodated.</p>
+      <h2>It's a Great Day in Palm Springs.</h2>
+      <p>Get your inspection on the calendar. We work 7 days a week, and short escrow windows are fine.</p>
       <a href="https://calendar.app.google/BgJctb2vZKWjApAU6" target="_blank" rel="noopener" class="btn-white">
         Book Your Inspection
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
@@ -2045,7 +2001,7 @@
   </div>
 
   <!-- ===================== CONTACT ===================== -->
-  <section id="contact">
+  <section id="contact" style="background: var(--cream);">
     <div class="container">
       <div class="section-label">Get in Touch</div>
       <h2>Schedule Your Inspection</h2>
